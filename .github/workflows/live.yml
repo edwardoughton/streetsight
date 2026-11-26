@@ -1,0 +1,27 @@
+name: live data
+
+# Runs the README example against the real data sources once a week, and on demand from the Actions tab.
+# Needs the repository secret MAPILLARY_ACCESS_TOKEN (Settings > Secrets and variables > Actions).
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # Mondays 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install ".[test]"
+      - name: Check the token is set (otherwise every live test would be skipped and the run would pass)
+        run: test -n "$MAPILLARY_ACCESS_TOKEN" || { echo "::error::MAPILLARY_ACCESS_TOKEN secret is not set"; exit 1; }
+        env:
+          MAPILLARY_ACCESS_TOKEN: ${{ secrets.MAPILLARY_ACCESS_TOKEN }}
+      - run: python -m pytest -m live -v
+        env:
+          MAPILLARY_ACCESS_TOKEN: ${{ secrets.MAPILLARY_ACCESS_TOKEN }}

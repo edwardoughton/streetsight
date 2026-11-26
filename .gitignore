@@ -225,3 +225,9 @@ __marimo__/
 # streetsight run outputs and download cache
 data/
 streetsight_runs/
+
+# validation study: downloaded data and photos (labels, predictions and report are kept)
+validation/work/cache/
+validation/work/runs/
+validation/work/label_images/
+validation/work/label.html

@@ -152,11 +152,25 @@ The Google metadata API returns only the nearest panorama to each sample point, 
 
 Google's terms limit caching Street View content. Check your agreement before keeping Google images long-term.
 
-## Development
+## Testing
+
+There are three levels of testing, and they answer different questions.
+
+The unit tests check that the code follows its own logic. Each one builds a small case where the answer is known, such as a tree halfway between camera and tower, or a ridge that hides the bottom of it. They never touch the network, so they are fast, and GitHub runs them on Windows, macOS and Linux on every push.
 
 ```bash
 pip install -e ".[test]"
 pytest
 ```
+
+The live tests run the Fairfax example above against the real data sources, and check that each source still answers and the results are still sensible. They catch a change in Overture, Mapillary or the canopy and terrain data before users do. They need `MAPILLARY_ACCESS_TOKEN`, and GitHub runs them once a week.
+
+```bash
+pytest -m live
+```
+
+Neither of these shows that the predictions are right. For that, [validation/](https://github.com/edwardoughton/streetsight/tree/main/validation) compares streetsight's predictions with photos labelled by hand at 40 towers in four regions.
+
+## Releases
 
 Releases are published to PyPI by a GitHub workflow when a GitHub release is published. See `CHANGELOG.md` for changes between versions.

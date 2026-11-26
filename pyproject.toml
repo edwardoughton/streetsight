@@ -56,3 +56,5 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "-m 'not live'"
+markers = ["live: downloads real data; needs MAPILLARY_ACCESS_TOKEN (run with -m live)"]
