@@ -224,3 +224,4 @@ __marimo__/
 
 # streetsight run outputs and download cache
 data/
+streetsight_runs/
