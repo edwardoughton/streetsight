@@ -4,7 +4,7 @@ Wouldn't it be nice to have an actual street image of something you're intereste
 
 The aim of streetsight is to help us optimize the probability of getting a low cost image for a target of interest, accounting for image availability and line of sight blockages (from buildings, trees, etc.).
 
-Give streetsight your target's coordinates and it downloads the street images most likely to show it. You can also provide an expected height for your target. I built this package (with a little help from Claude) to preference using free [Mapillary](https://www.mapillary.com/) imagery first, and if this isn't available, it can use Google Street View as a backup option.
+Give streetsight your target's coordinates and it downloads the street images most likely to show it. You can also provide an expected height for your target. I built this package to preference using free [Mapillary](https://www.mapillary.com/) imagery first, and if this isn't available, it can use Google Street View as a backup option.
 
 You can use streetsight anywhere in the world, as every data source is global, read remotely a small window at a time, and needs no account (except for your Mapillary token and Google Street View API key). For now, I do use a higher resolution terrain model for the USA.
 
