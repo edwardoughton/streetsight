@@ -11,7 +11,7 @@ You can use streetsight anywhere in the world, as every data source is global, r
 ```python
 import streetsight
 
-result = streetsight.find_view(42.025504, -93.646039, 34)   # latitude, longitude, height in metres
+result = streetsight.find_view(38.828259, -77.364264, 35)   # latitude, longitude, height in metres
 print(result)            # N images (by provider); best: <source> <id> at <distance> m, <share> predicted visible
 result.images            # downloaded views, best first, each with its predicted visibility
 result.candidates        # every camera position found, ranked
@@ -20,12 +20,18 @@ summary = streetsight.find_views("sites.csv")    # columns lat, lon, and optiona
 ```
 
 From a terminal:
-- one site: `streetsight 42.025504 -93.646039 34`
+- one site: `streetsight 38.828259 -77.364264 35`
 - many sites: `streetsight --sites sites.csv --max-google-images 200`
 - Mapillary only (no Google costs): add `--providers mapillary`
 - rank camera positions without downloading: add `--images 0`
 
 streetsight predicts what each camera can see, without looking at the images. The only caveat is that a view it ranks highly can still miss the target if the map data is out of date or the target's coordinates are off.
+
+Here is what that example returns. The target is a 35 m monopole in Fairfax, Virginia, about 5 km west of George Mason University. streetsight found 68 Mapillary photos within 300 m of it. This is one of them, taken 110 m from the tower, with 92% of the tower predicted visible above a low building in between.
+
+![A cell tower monopole beside a car park in Fairfax, Virginia](https://raw.githubusercontent.com/edwardoughton/streetsight/main/docs/images/example_photo.jpg)
+
+*Photo by clementmap on [Mapillary](https://www.mapillary.com/app/?pKey=315405113325969), December 2019, CC BY-SA 4.0.*
 
 ## Install
 
@@ -43,6 +49,10 @@ Credentials are read from environment variables:
 A provider without credentials is skipped with a message. On Windows, a Mapillary token set with `[Environment]::SetEnvironmentVariable(..., 'User')` is picked up even in shells opened before it was set.
 
 ## How it works
+
+The figure below shows the same example. Panel A maps every Mapillary photo position within 300 m of the tower, coloured by what limits its view. The square marks where the photo above was taken, and the grey wedge shows what the photo takes in. Most cameras to the north look through trees. Panel B takes one of those sight lines and shows it from the side. A 10 m tree about 150 m from the camera hides the bottom 14 m of the tower, so 59% of it is predicted visible.
+
+![Map of camera positions around the tower, and the side profile of one sight line](https://raw.githubusercontent.com/edwardoughton/streetsight/main/docs/images/how_it_works.png)
 
 First, streetsight downloads the buildings, trees, terrain and roads around the target, all in parallel.
 
@@ -137,6 +147,7 @@ The Google metadata API returns only the nearest panorama to each sample point, 
 | GEDTM30 v1.2, OpenGeoHub (Ho et al. 2025) | CC BY 4.0 |
 | USGS 3DEP elevation | US public domain |
 | Mapillary imagery | CC BY-SA 4.0. Credit Mapillary and the contributor (recorded in `copyright`) |
+| Example photo in this README (`docs/images/example_photo.jpg`) | CC BY-SA 4.0, clementmap on Mapillary |
 | Google Street View | Google Maps Platform Terms |
 
 Google's terms limit caching Street View content. Check your agreement before keeping Google images long-term.
